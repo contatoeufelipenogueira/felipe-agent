@@ -1,0 +1,36 @@
+{
+  "project": "agente-wa-felipe",
+  "channels": {
+    "waha_core": { "enabled": true },
+    "waha_plus": { "enabled": false },
+    "evolution_api": { "enabled": false },
+    "whatsapp_cloud": { "enabled": false },
+    "instagram_direct": { "enabled": false }
+  },
+  "cache": {
+    "debounce": {
+      "enabled": true,
+      "windowMs": 5000,
+      "maxBuffer": 20
+    }
+  },
+  "llm": {
+    "providers": ["google"],
+    "default": "google",
+    "models": {
+      "google": {
+        "chat": "gemini-3-flash-preview",
+        "embedding": "gemini-embedding-2"
+      }
+    }
+  },
+  "tools": {
+    "rag": true,
+    "handoff": true
+  },
+  "infra": {
+    "db": "postgres_railway",
+    "redis": true,
+    "services": ["app", "Postgres", "Redis", "waha"]
+  }
+}
